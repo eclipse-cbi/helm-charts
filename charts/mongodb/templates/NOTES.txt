@@ -1,0 +1,12 @@
+* Get the MongoDB root password (when not configured):
+{{- if .Values.auth.enabled }}
+  export MONGODB_ROOT_PASSWORD=$(kubectl get secret --namespace {{ .Release.Namespace }} {{ include "mongodb.fullname" . }} -o jsonpath="{.data.mongodb-root-password}" | base64 -d)
+  echo "Root Password: $MONGODB_ROOT_PASSWORD"
+
+  Get the application user password:
+  export MONGODB_PASSWORD=$(kubectl get secret --namespace {{ .Release.Namespace }} {{ include "mongodb.fullname" . }} -o jsonpath="{.data.mongodb-password}" | base64 -d)
+  echo "User Password: $MONGODB_PASSWORD"
+{{- else }}
+  echo "Authentication is disabled. MongoDB is running without password protection."
+  echo "WARNING: This is not recommended for production use!"
+{{- end }}
