@@ -1,0 +1,19 @@
+apiVersion: v2
+name: mongodb
+description: A Helm chart for MongoDB deployment on Kubernetes for Eclipse Foundation
+type: application
+version: 0.1.0
+appVersion: "8.2.9"
+home: https://github.com/eclipse-cbi/helm-charts
+sources:
+  - https://github.com/eclipse-cbi/helm-charts/tree/main/charts/mongodb
+maintainers:
+  - name: Eclipse Foundation
+keywords:
+  - mongodb
+  - database
+  - nosql
+  - eclipse
+  - cbi
+annotations:
+  category: Database

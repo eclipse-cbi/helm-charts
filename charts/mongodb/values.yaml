@@ -1,0 +1,119 @@
+# Default values for MongoDB Helm Chart
+# Eclipse Foundation Common Build Infrastructure
+
+# Eclipse Foundation project name
+eclipseProject: eclipse-cbi
+
+# Number of replicas
+replicaCount: 1
+
+# MongoDB image configuration
+image:
+  repository: mongo
+  tag: ""  # Defaults to chart appVersion
+  pullPolicy: IfNotPresent
+
+imagePullSecrets: []
+nameOverride: ""
+fullnameOverride: ""
+
+# Pod annotations
+podAnnotations: {}
+
+# Service configuration
+service:
+  type: ClusterIP
+  port: 27017
+  annotations: {}
+  # nodePort: 30017  # For NodePort type
+  # loadBalancerIP: ""  # For LoadBalancer type
+  # loadBalancerSourceRanges: []  # For LoadBalancer type
+
+# Authentication (simplified defaults)
+auth:
+  enabled: true
+  rootUsername: root
+  rootPassword: ""  # Auto-generated if not set
+  username: mongodb
+  password: ""  # Auto-generated if not set
+  database: mongodb
+
+# Persistence
+persistence:
+  enabled: true
+  size: 10Gi
+  storageClass: ""  # Uses cluster default
+  accessModes:
+    - ReadWriteOnce
+  # annotations: {}
+
+# Resource limits
+resources:
+  limits:
+    memory: 2Gi
+    cpu: 1000m
+  requests:
+    memory: 1Gi
+    cpu: 500m
+
+# Autoscaling
+autoscaling:
+  enabled: false
+  minReplicas: 1
+  maxReplicas: 3
+  targetCPUUtilizationPercentage: 80
+  targetMemoryUtilizationPercentage: 80
+
+# Health checks
+livenessProbe:
+  initialDelaySeconds: 30
+  periodSeconds: 10
+  timeoutSeconds: 5
+  failureThreshold: 3
+
+readinessProbe:
+  initialDelaySeconds: 10
+  periodSeconds: 10
+  timeoutSeconds: 5
+  successThreshold: 1
+
+# Pod-level security context.
+# Left empty by default so platforms with restricted PodSecurityAdmission or
+# OpenShift SCCs (e.g. `restricted-v2`) can inject a UID/GID from the
+# namespace's allowed range. Override these on clusters that require a fixed
+# UID, e.g.:
+#   podSecurityContext:
+#     runAsUser: 1004270000
+#     runAsGroup: 1004270000
+#     fsGroup: 1004270000
+#     runAsNonRoot: true
+podSecurityContext: {}
+
+# Container-level security context.
+# Override `runAsUser` here too if your platform enforces a UID range.
+securityContext:
+  capabilities:
+    drop:
+    - ALL
+  allowPrivilegeEscalation: false
+  readOnlyRootFilesystem: false
+  runAsNonRoot: true
+
+# Service account
+serviceAccount:
+  create: true
+  annotations: {}
+  name: ""
+
+# Node placement
+nodeSelector: {}
+tolerations: []
+affinity: {}
+
+# Optional: Custom initialization scripts
+initdbScripts: {}
+  # init.js: |
+  #   db.createCollection('projects');
+
+# Optional: Additional environment variables
+env: {}
